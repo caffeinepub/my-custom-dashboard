@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* Dark dashboard palette */
+    --background: 0.13 0.018 240;
+    --foreground: 0.93 0.01 210;
+    --card: 0.17 0.022 240;
+    --card-foreground: 0.93 0.01 210;
+    --popover: 0.2 0.025 240;
+    --popover-foreground: 0.93 0.01 210;
+
+    /* Primary = accent green #2FA765 */
+    --primary: 0.6 0.148 155;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.22 0.025 240;
+    --secondary-foreground: 0.93 0.01 210;
+    --muted: 0.2 0.02 240;
+    --muted-foreground: 0.62 0.02 220;
+    --accent: 0.22 0.025 240;
+    --accent-foreground: 0.93 0.01 210;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.93 0.01 210 / 10%;
+    --input: 0.93 0.01 210 / 12%;
+    --ring: 0.6 0.148 155;
+
+    --chart-1: 0.6 0.148 155;
+    --chart-2: 0.65 0.15 200;
+    --chart-3: 0.55 0.18 290;
+    --chart-4: 0.72 0.16 80;
+    --chart-5: 0.65 0.2 20;
+
+    --sidebar: 0.17 0.022 240;
+    --sidebar-foreground: 0.93 0.01 210;
+    --sidebar-primary: 0.6 0.148 155;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0.025 240;
+    --sidebar-accent-foreground: 0.93 0.01 210;
+    --sidebar-border: 0.93 0.01 210 / 10%;
+    --sidebar-ring: 0.6 0.148 155;
+
+    /* Dynamic theme accent (can be overridden by JS) */
+    --theme-accent: 0.6 0.148 155;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    min-height: 100dvh;
+  }
+}
+
+/* Bokeh background */
+.bokeh-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bokeh-dot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.18;
+  animation: bokeh-float linear infinite;
+}
+
+@keyframes bokeh-float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  33% {
+    transform: translateY(-18px) scale(1.05);
+  }
+  66% {
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(25, 35, 48, 0.6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(234, 240, 246, 0.1);
+  border-radius: 16px;
+}
+
+/* Theme-aware accent utilities */
+.theme-text {
+  color: oklch(var(--theme-accent));
+}
+.theme-bg {
+  background-color: oklch(var(--theme-accent));
+}
+.theme-border {
+  border-color: oklch(var(--theme-accent) / 0.5);
+}
+.theme-glow {
+  box-shadow: 0 0 24px oklch(var(--theme-accent) / 0.25);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
